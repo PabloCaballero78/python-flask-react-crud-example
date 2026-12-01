@@ -5,11 +5,7 @@ COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
 ARG REACT_APP_API_URL=http://localhost:4433
-ARG REACT_APP_OKTA_ISSUER=https://{yourOktaDomain}/oauth2/default
-ARG REACT_APP_OKTA_CLIENT_ID={clientId}
-ENV REACT_APP_API_URL=$REACT_APP_API_URL \
-    REACT_APP_OKTA_ISSUER=$REACT_APP_OKTA_ISSUER \
-    REACT_APP_OKTA_CLIENT_ID=$REACT_APP_OKTA_CLIENT_ID
+ENV REACT_APP_API_URL=$REACT_APP_API_URL
 RUN npm run build
 
 # ---- Etapa de ejecución ----

@@ -4,7 +4,6 @@ import SwipeableViews from 'react-swipeable-views';
 import Tabs from '@material-ui/core/Tabs';
 import Tab from '@material-ui/core/Tab';
 import Grid from '@material-ui/core/Grid';
-import { withOktaAuth } from '@okta/okta-react';
 
 import GithubRepo from "../GithubRepo"
 import SearchBar from "../SearchBar"
@@ -32,8 +31,7 @@ class Home extends React.Component {
   };
 
   componentDidMount() {
-    const accessToken = this.props.authState.accessToken.accessToken;
-    this.apiClient = new APIClient(accessToken);
+    this.apiClient = new APIClient();
     this.apiClient.getKudos().then((data) =>
       this.setState({...this.state, kudos: data})
     );
@@ -133,4 +131,4 @@ class Home extends React.Component {
   }
 }
 
-export default withStyles(styles)(withOktaAuth(Home));
+export default withStyles(styles)(Home);

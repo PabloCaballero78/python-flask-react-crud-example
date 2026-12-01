@@ -8,16 +8,12 @@ const client = axios.create({
 });
 
 class APIClient {
-  constructor(accessToken) {
-    this.accessToken = accessToken;
-  }
-
   createKudo(repo) {
     return this.perform('post', '/kudos', repo);
   }
 
   deleteKudo(repo) {
-    return this.perform('delete', `/kudos/${repo.id}`);
+    return this.perform('delete', `/kudo/${repo.id}`);
   }
 
   getKudos() {
@@ -28,10 +24,7 @@ class APIClient {
     return client({
       method,
       url: resource,
-      data,
-      headers: {
-        Authorization: `Bearer ${this.accessToken}`
-      }
+      data
     }).then(resp => {
       return resp.data ? resp.data : [];
     })

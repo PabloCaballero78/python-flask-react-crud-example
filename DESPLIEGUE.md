@@ -16,19 +16,10 @@ docker compose ps
 docker compose down        # detener
 ```
 
-### Configuración de Okta
+### Sin login
 
-La app usa Okta para el inicio de sesión. Para que el login funcione:
-
-1. En Okta crea una app **Single-Page Application** con *Sign-in redirect URI* `http://localhost:8090/callback`
-   y *Sign-out redirect URI* `http://localhost:8090`.
-2. Crea una app **Web Application** (la usa el backend para validar los tokens).
-3. En GitHub → *Settings → Secrets and variables → Actions* agrega:
-   - Variables: `OKTA_ISSUER` (`https://TU_DOMINIO.okta.com/oauth2/default`), `OKTA_CLIENT_ID` (de la app SPA),
-     `OKTA_WEB_CLIENT_ID` (de la app Web)
-   - Secret: `OKTA_WEB_CLIENT_SECRET` (de la app Web)
-4. Ejecuta el pipeline (*Actions → Run workflow*). El backend genera `client_secrets.json` con esos datos al arrancar,
-   así el secreto nunca se guarda en el repositorio.
+El inicio de sesión con Okta del proyecto original está desactivado: la app abre directo en
+http://localhost:8090 y los kudos se guardan en MongoDB para un usuario local.
 
 ## Pipeline (GitHub Actions + runner local)
 
