@@ -12,15 +12,18 @@ jobs:
   deploy:
     # Se ejecuta en un runner self-hosted instalado en la máquina local
     runs-on: self-hosted
+    env:
+      # Configurar en Settings → Secrets and variables → Actions
+      OKTA_ISSUER: ${{ vars.OKTA_ISSUER }}
+      OKTA_CLIENT_ID: ${{ vars.OKTA_CLIENT_ID }}
+      OKTA_WEB_CLIENT_ID: ${{ vars.OKTA_WEB_CLIENT_ID }}
+      OKTA_WEB_CLIENT_SECRET: ${{ secrets.OKTA_WEB_CLIENT_SECRET }}
     steps:
       - name: Descargar código
         uses: actions/checkout@v4
 
       - name: Construir imágenes
         run: docker compose build
-        env:
-          OKTA_ISSUER: ${{ vars.OKTA_ISSUER }}
-          OKTA_CLIENT_ID: ${{ vars.OKTA_CLIENT_ID }}
 
       - name: Desplegar servicios
         run: docker compose up -d --remove-orphans

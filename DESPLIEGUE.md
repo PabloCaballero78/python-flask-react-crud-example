@@ -20,10 +20,15 @@ docker compose down        # detener
 
 La app usa Okta para el inicio de sesión. Para que el login funcione:
 
-1. Crea una app **SPA** en Okta con *Sign-in redirect URI* `http://localhost:8090/callback`.
-2. Pon los datos de tu app **Web** en `client_secrets.json`.
-3. Define las variables antes de construir (o como *variables del repositorio* para el pipeline):
-   `OKTA_ISSUER=https://TU_DOMINIO.okta.com/oauth2/default` y `OKTA_CLIENT_ID=...`
+1. En Okta crea una app **Single-Page Application** con *Sign-in redirect URI* `http://localhost:8090/callback`
+   y *Sign-out redirect URI* `http://localhost:8090`.
+2. Crea una app **Web Application** (la usa el backend para validar los tokens).
+3. En GitHub → *Settings → Secrets and variables → Actions* agrega:
+   - Variables: `OKTA_ISSUER` (`https://TU_DOMINIO.okta.com/oauth2/default`), `OKTA_CLIENT_ID` (de la app SPA),
+     `OKTA_WEB_CLIENT_ID` (de la app Web)
+   - Secret: `OKTA_WEB_CLIENT_SECRET` (de la app Web)
+4. Ejecuta el pipeline (*Actions → Run workflow*). El backend genera `client_secrets.json` con esos datos al arrancar,
+   así el secreto nunca se guarda en el repositorio.
 
 ## Pipeline (GitHub Actions + runner local)
 

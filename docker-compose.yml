@@ -18,7 +18,10 @@ services:
       - mongo
     environment:
       MONGO_URL: mongodb://mongo_user:mongo_secret@mongo:27017/
-    # Para usar tus credenciales de Okta reales, edita client_secrets.json
+      # Credenciales de Okta (app Web). Se pasan desde el pipeline / variables de entorno.
+      OKTA_ISSUER: ${OKTA_ISSUER:-}
+      OKTA_WEB_CLIENT_ID: ${OKTA_WEB_CLIENT_ID:-}
+      OKTA_WEB_CLIENT_SECRET: ${OKTA_WEB_CLIENT_SECRET:-}
     ports:
       - "4433:4433"
 
