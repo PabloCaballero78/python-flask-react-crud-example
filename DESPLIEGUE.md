@@ -21,11 +21,27 @@ docker compose down        # detener
 El inicio de sesión con Okta del proyecto original está desactivado: la app abre directo en
 http://localhost:8090 y los kudos se guardan en MongoDB para un usuario local.
 
+## Imágenes publicadas (docker pull)
+
+El pipeline publica las imágenes en GitHub Container Registry. Se pueden descargar desde cualquier PC con internet:
+
+```bash
+docker pull ghcr.io/pablocaballero78/flask-react-crud-backend:latest
+docker pull ghcr.io/pablocaballero78/flask-react-crud-frontend:latest
+```
+
+Para levantar todo usando las imágenes publicadas (sin compilar nada):
+
+```bash
+docker compose pull
+docker compose up -d --no-build
+```
+
 ## Pipeline (GitHub Actions + runner local)
 
 El workflow `.github/workflows/deploy.yml` se ejecuta **en cada push (commit) a cualquier rama** y también manualmente
-(*Actions → Run workflow*). Corre en un runner **self-hosted** instalado en tu máquina, que construye las imágenes y
-ejecuta `docker compose up -d --build` localmente.
+(*Actions → Run workflow*). Corre en un runner **self-hosted** instalado en tu máquina, que construye las imágenes, las publica en
+ghcr.io (`docker push`), las descarga (`docker pull`) y levanta los servicios localmente.
 
 ### Registrar el runner local (una vez por repositorio)
 

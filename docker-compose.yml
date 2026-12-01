@@ -11,8 +11,11 @@ services:
       - mongodata:/data/db
 
   backend:
-    build: .
-    image: flask-kudos-api:latest
+    build:
+      context: .
+      labels:
+        org.opencontainers.image.source: https://github.com/PabloCaballero78/python-flask-react-crud-example
+    image: ghcr.io/pablocaballero78/flask-react-crud-backend:latest
     restart: unless-stopped
     depends_on:
       - mongo
@@ -24,9 +27,11 @@ services:
   frontend:
     build:
       context: ./app/http/web/app
+      labels:
+        org.opencontainers.image.source: https://github.com/PabloCaballero78/python-flask-react-crud-example
       args:
         REACT_APP_API_URL: http://localhost:4433
-    image: flask-kudos-web:latest
+    image: ghcr.io/pablocaballero78/flask-react-crud-frontend:latest
     restart: unless-stopped
     depends_on:
       - backend
